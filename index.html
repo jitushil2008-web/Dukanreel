@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DukaanReel phone test</title>
+<style>
+  body{margin:0;font:16px/1.5 sans-serif;background:#14104a;color:#fff}
+  main{padding:16px;max-width:420px;margin:auto}
+  button,a.btn{display:block;box-sizing:border-box;width:100%;margin:10px 0;padding:14px;border:0;border-radius:12px;
+    background:#ffb300;color:#14104a;font:600 16px sans-serif;text-align:center;text-decoration:none}
+  video{width:100%;max-height:320px;border-radius:12px;background:#000;display:none}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b0830;padding:12px;border-radius:12px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h2>Phone test</h2>
+  <p>Buttons ko upar se neeche tak ek-ek karke dabao.</p>
+  <button id="cam">1. Camera + mic test</button>
+  <video id="live" muted playsinline></video>
+  <button id="rec">2. Chhoti test reel banao (3 sec)</button>
+  <video id="out" controls playsinline></video>
+  <button id="save">3. Test reel save karo</button>
+  <button id="share">4. Test reel share karo</button>
+  <button id="copy">5. Result copy karo</button>
+  <pre id="log"></pre>
+</main>
+<script type="module">
+  import { inApp, showBrowserBanner } from "./browser.js";
+  showBrowserBanner();
+  const $ = (id) => document.getElementById(id);
+  const log = (t) => ($("log").textContent += t + "\n");
+  let file;
+  log("In-app browser: " + (inApp ? "HAAN" : "nahi"));
+  log("UA: " + navigator.userAgent);
+
+  $("cam").onclick = async () => {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const v = $("live");
+      v.srcObject = s; v.style.display = "block"; await v.play();
+      log("1. Camera: OK");
+      setTimeout(() => { s.getTracks().forEach((t) => t.stop()); v.style.display = "none"; }, 4000);
+    } catch (e) { log("1. Camera: FAIL " + e.name); }
+  };
+
+  $("rec").onclick = async () => {
+    try {
+      const c = document.createElement("canvas");
+      c.width = 360; c.height = 640;
+      const x = c.getContext("2d");
+      const type = ["video/mp4", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t));
+      const rec = new MediaRecorder(c.captureStream(30), { mimeType: type });
+      const parts = [];
+      rec.ondataavailable = (e) => parts.push(e.data);
+      rec.onstop = () => {
+        const ext = type.includes("mp4") ? "mp4" : "webm";
+        file = new File(parts, "test-reel." + ext, { type });
+        $("out").src = URL.createObjectURL(file);
+        $("out").style.display = "block";
+        log("2. Reel bani: " + ext + ", " + Math.round(file.size / 1024) + " KB");
+      };
+      const start = performance.now();
+      const draw = () => {
+        const p = (performance.now() - start) / 3000;
+        x.fillStyle = "#14104a"; x.fillRect(0, 0, 360, 640);
+        x.fillStyle = "#ffb300"; x.fillRect(30, 420, 300 * Math.min(p, 1), 20);
+        x.font = "bold 40px sans-serif"; x.fillText("TEST REEL", 75, 300);
+        if (p < 1) requestAnimationFrame(draw); else rec.stop();
+      };
+      draw(); rec.start();
+      log("2. Ban rahi hai, 3 sec ruko...");
+    } catch (e) { log("2. Reel: FAIL " + e.message); }
+  };
+
+  $("save").onclick = () => {
+    if (!file) return log("Pehle button 2 dabao");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    log("3. Save dabaya: ab Gallery/Downloads mein file check karo");
+  };
+
+  $("share").onclick = async () => {
+    if (!file) return log("Pehle button 2 dabao");
+    if (!navigator.canShare?.({ files: [file] })) return log("4. Share: yahan SUPPORT NAHI");
+    try { await navigator.share({ files: [file] }); log("4. Share: OK"); }
+    catch (e) { log("4. Share: " + e.name); }
+  };
+
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("log").textContent); log("Copy ho gaya"); }
+    catch { log("Copy nahi hua: screenshot le lo"); }
+  };
+</script>
+</body>
+</html>
