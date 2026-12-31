@@ -1,4 +1,5 @@
 // Reel banana: title card + captions wali video + music + end card
+import { findPauses } from "./cuts.js";
 import { unfragment } from "./fixmp4.js";
 const $ = (id) => document.getElementById(id);
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -8,7 +9,10 @@ const font = (px) => `700 ${px}px Poppins, 'Noto Sans Devanagari', sans-serif`;
 const btn = make("button", { className: "big primary", type: "button", textContent: "🎬 Reel banayein" });
 const note = make("p", { className: "note" });
 const out = make("div");
-$("s-next").append(btn, note, out);
+const cutBox = make("input", { type: "checkbox", checked: true });
+const cutLabel = make("label", { className: "note" });
+cutLabel.append(cutBox, " Lambe pause kaatein");
+$("s-next").append(cutLabel, btn, note, out);
 $("make").addEventListener("click", () => { window.drPlan = null; out.textContent = note.textContent = ""; });
 
 const picked = (id) => $(id).querySelector('[aria-pressed="true"]')?.dataset.v || "auto";
@@ -117,6 +121,14 @@ async function render() {
     const parts = [];
     rec.ondataavailable = (e) => parts.push(e.data);
 
+    const cuts = cutBox.checked ? await fetch(video.src).then((r) => r.blob()).then(findPauses).catch(() => []) : [];
+    let skipFrom = null, skipped = 0;
+    // Pause ke dauran recording roki jaati hai aur video tez chalti hai
+    const skip = (on) => {
+      if (on === (skipFrom !== null)) return;
+      if (on) { skipFrom = video.currentTime; rec.pause(); video.playbackRate = 4; }
+      else { skipped += video.currentTime - skipFrom; skipFrom = null; video.playbackRate = 1; rec.resume(); }
+    };
     let phase = "intro", since = performance.now(), end = 60;
     gain.gain.value = 0.4;
     await new Promise((done, bad) => {
@@ -136,6 +148,7 @@ async function render() {
             video.play().catch(bad);
           }
         } else if (phase === "video") {
+          skip(cuts.some(([a, b]) => video.currentTime >= a && video.currentTime < b));
           const k = Math.max(W / video.videoWidth, H / video.videoHeight);
           const vw = video.videoWidth * k, vh = video.videoHeight * k;
           x.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh);
@@ -144,6 +157,7 @@ async function render() {
           if (hit) write(x, hit.text, 180, 52, ink, brand);
           caption(x, plan, t, picked("capStyles"), brand);
           if (video.ended || t >= end || sec > 75) {
+            skip(false);
             video.pause();
             phase = "outro";
             since = performance.now();
@@ -184,7 +198,7 @@ async function render() {
       share.onclick = () => navigator.share({ files: [file] }).catch(() => {});
       out.append(share);
     }
-    note.textContent = "Reel taiyar ✅ (" + ext + ")." + musicNote;
+    note.textContent = "Reel taiyar ✅ (" + ext + "). " + skipped.toFixed(1) + " sec ke pause kaate." + musicNote;
   } catch (e) {
     note.textContent = "Reel nahi bani: " + e.message;
     out.textContent = "";
