@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14104a">
+<title>DukaanReel privacy policy</title>
+<style>
+  body { margin: 0; background: #14104a; color: #fff; font: 16px/1.6 sans-serif; }
+  main { max-width: 560px; margin: auto; padding: 16px 16px 40px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin: 24px 0 6px; color: #ffb300; }
+  a { color: #ffb300; } li { margin-bottom: 6px; }
+  hr { border: 0; border-top: 2px solid #463ea8; margin: 32px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DukaanReel privacy policy</h1>
+  <p>Aakhri badlav: 31 December 2026. Padhne ke baad ye tab band karke wapas app par jayein.</p>
+
+  <h2>Phone se bahar kya jaata hai</h2>
+  <ul>
+    <li>Aapki video ki awaaz (zyada se zyada 60 second).</li>
+    <li>Dukaan ka naam, product ke naam aur daam, aur chuna hua style, bhasha aur music.</li>
+  </ul>
+  <p>Ye captions banane ke liye hamare server (Cloudflare) se hokar <b>Google Gemini AI</b> ko jaata hai.</p>
+
+  <h2>Google is data ka kya kar sakta hai</h2>
+  <p>Hum Google ki free seva use karte hain. Isme Google aapka bheja hua data aur AI ka jawab apne products aur AI ko behtar banane ke liye use kar sakta hai, aur Google ke insaan reviewers ise padh aur jaanch sakte hain.
+  <b>Isliye video mein koi niji ya gupt baat na bolein</b>, jaise bank ki jaankari, OTP ya kisi grahak ka naam aur number.
+  <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google ki shartein</a></p>
+
+  <h2>Phone par hi kya rehta hai</h2>
+  <ul>
+    <li>Video, photos, logo, phone number, pata aur bani hui reel hamare server par nahi bheje jaate.</li>
+    <li>Aapke browser mein save: bhasha, dukaan ki jaankari, pichle captions, ek random phone ID aur aapki sehmati. Chrome mein is site ka data clear karke ise mita sakte hain.</li>
+  </ul>
+
+  <h2>Hum kya record rakhte hain</h2>
+  <p>Roz ki limit ginne ke liye phone ID aur IP address ka ek ulajha hua (hashed) code, tareekh aur ginti. Purani tareekh ki ginti naye din ke pehle istemal par mita di jaati hai. Aapki awaaz, video ya dukaan ki jaankari hamare database mein save nahi hoti.</p>
+
+  <h2>Doosri companies</h2>
+  <p>Website aur server Cloudflare par chalte hain aur font Google Fonts se aate hain. Ye aapka IP address dekh sakte hain.</p>
+
+  <h2>Umar</h2>
+  <p>Ye seva sirf 18 saal ya usse bade logon ke liye hai.</p>
+
+  <hr>
+
+  <div lang="en">
+    <h1>Privacy policy (English)</h1>
+    <h2>What leaves your phone</h2>
+    <p>The sound from your video (up to 60 seconds), your shop name, product names and prices, and your style, language and music choices. It goes through our server on Cloudflare to Google Gemini AI to make captions.</p>
+    <h2>What Google may do with it</h2>
+    <p>We use Google's free service. Google may use what is sent and the AI's reply to provide and improve its products and AI, and human reviewers may read and check it. Do not say private or confidential things in your video.</p>
+    <h2>What stays on your phone</h2>
+    <p>Your video, photos, logo, phone number, address and finished reels are not sent to our server. Your browser saves your language, shop details, last captions, a random phone ID and your consent. Clear this site's data in your browser to remove them.</p>
+    <h2>What we record</h2>
+    <p>To count daily limits: a hashed code of your phone ID and IP address, the date and a count. Old counts are deleted when the service is first used on a new day. We do not store your audio, video or shop details in our database.</p>
+    <h2>Others, and age</h2>
+    <p>Cloudflare (hosting) and Google Fonts can see your IP address. This service is only for people aged 18 or older.</p>
+  </div>
+
+  <div id="contact" hidden>
+    <hr>
+    <h2>Sampark / Contact</h2>
+    <p>Sawal ho ya apna data mitwana ho, to likhein: <a id="mail"></a></p>
+  </div>
+</main>
+<script>
+  // Apna email quotes ke andar likhein
+  const EMAIL = "";
+  if (EMAIL) {
+    const a = document.getElementById("mail");
+    a.textContent = EMAIL;
+    a.href = "mailto:" + EMAIL;
+    document.getElementById("contact").hidden = false;
+  }
+</script>
+</body>
+</html>

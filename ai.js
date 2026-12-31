@@ -1,4 +1,5 @@
 // Phase 3: video ki awaaz -> API -> captions (EDIT PLAN)
+import "./consent.js";
 const API = "https://dukaanreel-api.jitushil2008.workers.dev";
 const $ = (id) => document.getElementById(id);
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -63,7 +64,7 @@ async function audioOf(video) {
 function choices() {
   const picked = (id) => $(id).querySelector('[aria-pressed="true"]')?.dataset.v || "auto";
   return {
-    shop: $("shop").value, address: $("address").value, phone: $("phone").value,
+    shop: $("shop").value, // phone aur pata AI ko nahi bhejte
     style: picked("styles"), captionLang: picked("capLangs"), music: picked("music"),
     products: [...document.querySelectorAll("#photos .photo")].map((row) => {
       const [name, price] = row.querySelectorAll("input");
@@ -102,7 +103,7 @@ async function ask(video, c) {
     .map((s) => ({ ...s, start: clamp(s.start), end: clamp(s.end) }))
     .filter((s) => s.end > s.start);
   plan.highlights = (plan.highlights || []).map((h) => ({ ...h, at: clamp(h.at) }));
-  plan.outro = { shop: c.shop, address: c.address, phone: c.phone };
+  plan.outro = { shop: c.shop, address: $("address").value, phone: $("phone").value };
   return plan;
 }
 
