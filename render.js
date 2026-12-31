@@ -185,7 +185,7 @@ async function render() {
       try { reel = await unfragment(reel); }
       catch { musicNote += " (MP4 jud nahi payi, share mein video kat sakti hai)"; }
     }
-    const file = new File([reel], "dukaanreel." + ext, { type: reel.type });
+    const file = new File([reel], "sociofy-reel." + ext, { type: reel.type });
     const url = URL.createObjectURL(file);
     const player = make("video", { src: url, controls: true, playsInline: true });
     player.style.cssText = "width:100%;max-height:60vh;border-radius:12px";
