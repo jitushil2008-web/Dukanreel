@@ -38,8 +38,8 @@ export default {
     const device = request.headers.get("X-Device") || "none";
     const ip = request.headers.get("CF-Connecting-IP") || "none";
     const checks = [
-      ["d:" + (await hash(device)), env.PER_DEVICE, "your_limit"],
-      ["i:" + (await hash(ip)), env.PER_IP, "your_limit"],
+      ["d:" + (await hash(day + device)), env.PER_DEVICE, "your_limit"],
+      ["i:" + (await hash(day + ip)), env.PER_IP, "your_limit"],
       ["all", env.DAILY_CAP, "day_full"],
     ];
     for (const [who, max, error] of checks) {
@@ -47,6 +47,9 @@ export default {
         "INSERT INTO usage (day, who, n) VALUES (?1, ?2, 1) " +
         "ON CONFLICT(day, who) DO UPDATE SET n = n + 1 RETURNING n"
       ).bind(day, who).first();
+      // Naye din ke pehle istemal par purani ginti mita do
+      if (who === "all" && row.n === 1)
+        await env.DB.prepare("DELETE FROM usage WHERE day < ?1").bind(day).run();
       if (row.n > Number(max)) return reply({ error }, 429);
     }
 
