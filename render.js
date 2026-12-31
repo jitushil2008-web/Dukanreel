@@ -1,4 +1,5 @@
 // Reel banana: title card + captions wali video + music + end card
+import { unfragment } from "./fixmp4.js";
 const $ = (id) => document.getElementById(id);
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
 const W = 720, H = 1280, INTRO = 2.5, OUTRO = 3;
@@ -165,7 +166,12 @@ async function render() {
 
     await new Promise((done) => { rec.onstop = done; rec.stop(); });
     const ext = type.includes("mp4") ? "mp4" : "webm";
-    const file = new File(parts, "dukaanreel." + ext, { type: type.split(";")[0] });
+    let reel = new Blob(parts, { type: type.split(";")[0] });
+    if (ext === "mp4") {
+      try { reel = await unfragment(reel); }
+      catch { musicNote += " (MP4 jud nahi payi, share mein video kat sakti hai)"; }
+    }
+    const file = new File([reel], "dukaanreel." + ext, { type: reel.type });
     const url = URL.createObjectURL(file);
     const player = make("video", { src: url, controls: true, playsInline: true });
     player.style.cssText = "width:100%;max-height:60vh;border-radius:12px";
