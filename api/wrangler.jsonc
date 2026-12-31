@@ -1,1 +1,21 @@
-{"name":"dukaanreel-api","main":"worker.js","compatibility_date":"2026-12-01","workers_dev":true,"d1_databases":[{"binding":"DB","database_name":"dukaanreel-db","database_id":"461316fa-ea92-4f86-8ac7-4dcfa0ebb545"}],"vars":{"ALLOWED_ORIGIN":"https://dukanreel.jitushil2008.workers.dev","GEMINI_MODEL":"gemini-3.8-flash","FALLBACK_MODEL":"gemini-3.5-flash-lite","USER_DAILY":"3","IP_DAILY":"30","TOTAL_DAILY":"500"}}
+// YE FILE SIRF api FOLDER KE ANDAR UPLOAD KARNI HAI
+{
+  "name": "dukaanreel-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dukaanreel-db",
+      "database_id": "461316fa-ea92-4f86-8ac7-4dcfa0ebb545"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://dukanreel.jitushil2008.workers.dev",
+    "MODELS": "gemini-3.8-flash,gemini-3.5-flash-lite",
+    "PER_DEVICE": "3",
+    "PER_IP": "30",
+    "DAILY_CAP": "500"
+  }
+}
