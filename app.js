@@ -1,5 +1,6 @@
 import { inApp, showBrowserBanner } from "./browser.js";
 import { createRecorder } from "./camera.js";
+import { initStudio, STUDIO_TEXT } from "./studio.js";
 
 const $ = (id) => document.getElementById(id);
 const project = { video: null, source: "", duration: 0 }; // agle phases isi mein jodenge
@@ -21,8 +22,8 @@ const TEXT = {
   retake: ["Dobara record karein", "दोबारा रिकॉर्ड करें", "Retake"],
   other: ["Doosri video chunein", "दूसरी वीडियो चुनें", "Choose another"],
   next: ["Aage badhein →", "आगे बढ़ें →", "Next →"],
-  ready: ["Video taiyar hai ✅", "वीडियो तैयार है ✅", "Your video is ready ✅"],
-  soonStyle: ["Style aur photos wala hissa agle update mein aayega.", "स्टाइल और फ़ोटो वाला हिस्सा अगले अपडेट में आएगा।", "Style and photos come in the next update."],
+  ready: ["Sab taiyar hai ✅", "सब तैयार है ✅", "All set ✅"],
+  soonAI: ["AI captions aur reel banane wala hissa agle updates mein aayega.", "AI कैप्शन और रील बनाने वाला हिस्सा अगले अपडेट में आएगा।", "AI captions and reel making come in the next updates."],
   soon: ["Ye jaldi aa raha hai", "यह जल्द आ रहा है", "Coming soon"],
   starting: ["Camera chalu ho raha hai…\nAllow dabayein.", "कैमरा चालू हो रहा है…\nAllow दबाएँ।", "Starting camera…\nTap Allow."],
   denied: [
@@ -38,6 +39,7 @@ const TEXT = {
   long: ["Video 60 sec se lambi hai. Pehle 60 sec hi use honge.", "वीडियो 60 सेकंड से लंबी है। पहले 60 सेकंड ही इस्तेमाल होंगे।", "Video is over 60 sec. Only the first 60 sec will be used."],
   copied: ["Copy ho gaya", "कॉपी हो गया", "Copied"],
 };
+Object.assign(TEXT, STUDIO_TEXT);
 
 function load(key) { try { return localStorage.getItem(key); } catch { return null; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch {} }
@@ -47,6 +49,7 @@ const t = (key) => TEXT[key][Math.max(LANGS.indexOf(lang), 0)];
 function applyLang() {
   document.documentElement.lang = lang === "hi" ? "hi" : lang === "en" ? "en" : "hi-Latn";
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll("[data-ph]")) el.placeholder = t(el.dataset.ph);
   $("langBtn").textContent = "🌐 " + NAMES[Math.max(LANGS.indexOf(lang), 0)];
 }
 
@@ -88,11 +91,16 @@ const recorder = createRecorder({
   onDone: (blob, seconds) => { setVideo(blob, "record", seconds); go("preview"); },
   onFail: (key) => toast(t(key)),
 });
+const studio = initStudio({
+  project, t, log, toast,
+  onMake: () => { $("nextInfo").textContent = videoInfo() + "\n" + studio.summary(); go("next"); },
+});
 let screen = "";
 
 function render(name) {
-  if ((name === "preview" || name === "next") && !project.video) name = "home";
+  if (["preview", "studio", "next"].includes(name) && !project.video) name = "home";
   if (screen === "record") recorder.close();
+  if (screen === "studio") studio.stop();
   if (screen === "preview") $("preview").pause();
   screen = name;
   for (const el of document.querySelectorAll(".screen")) el.hidden = el.id !== "s-" + name;
@@ -165,7 +173,7 @@ $("goRecord").onclick = () => go("record");
 $("goPick").onclick = $("fromFile").onclick = () => $("file").click();
 $("goPhotos").onclick = $("goWrite").onclick = () => toast(t("soon"));
 $("retake").onclick = () => (project.source === "record" ? history.back() : $("file").click());
-$("next").onclick = () => { $("nextInfo").textContent = videoInfo(); go("next"); };
+$("next").onclick = () => go("studio");
 
 // ---------- Shuruaat ----------
 showBrowserBanner();

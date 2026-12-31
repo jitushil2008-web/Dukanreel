@@ -53,6 +53,58 @@ h2 { font-size: 17px; margin: 28px 0 8px; }
 #shutter.on { background: #fff; border-color: var(--gold); }
 #shutter.on::after { content: ""; display: block; width: 28px; height: 28px; margin: auto; border-radius: 6px; background: #e53935; }
 
+/* Style screen */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 8px 14px; font-size: 14px; border-radius: 99px; }
+.chip[aria-pressed="true"] { background: var(--gold); color: var(--indigo); }
+.chip.playing::after { content: " ♪"; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.card { padding: 4px 4px 8px; font-size: 13px; border: 3px solid transparent; }
+.card[aria-pressed="true"] { border-color: var(--gold); }
+.thumb { display: block; position: relative; overflow: hidden; aspect-ratio: 3 / 4; margin-bottom: 6px; border-radius: 9px; }
+.thumb::before, .thumb::after { position: absolute; display: grid; place-items: center; }
+.th-auto { background: linear-gradient(145deg, var(--brand), #7b4dff 55%, var(--deep)); }
+.th-auto::after { content: "✨"; inset: 0; font-size: 30px; }
+.th-pricepop { background: var(--deep); }
+.th-pricepop::before { content: "₹"; top: 16%; left: 16%; right: 16%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--brand); color: var(--deep); font: 700 30px var(--font); }
+.th-pricepop::after { content: ""; bottom: 12%; left: 15%; right: 15%; height: 9px; border-radius: 9px; background: #fff; }
+.th-shopdeals { background: #f6f1e4; }
+.th-shopdeals::before { content: ""; top: 0; left: 0; right: 0; height: 28%;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 12px, #e53935 12px 24px); }
+.th-shopdeals::after { content: ""; left: 14%; right: 14%; bottom: 12%; height: 40%; border-radius: 6px; background: var(--card); }
+.th-bigsale { background: linear-gradient(160deg, #e53935 60%, #8e1230); }
+.th-bigsale::after { content: "SALE"; top: 36%; left: -10%; right: -10%; transform: rotate(-12deg);
+  background: var(--brand); color: var(--indigo); font: 700 18px/1.8 var(--font); }
+.th-catalogue { background: #fff; }
+.th-catalogue::before { content: ""; top: 8%; left: 10%; right: 10%; height: 62%; background-size: 46% 46%;
+  background-repeat: no-repeat; background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  background-image: linear-gradient(var(--brand), var(--brand)), linear-gradient(#262073, #262073),
+    linear-gradient(#262073, #262073), linear-gradient(var(--brand), var(--brand)); }
+.th-catalogue::after { content: ""; left: 10%; right: 30%; bottom: 12%; height: 7px; background: var(--indigo); }
+.th-food { background: radial-gradient(circle, var(--brand) 0 22%, #fff 23% 38%, transparent 39%),
+  linear-gradient(#5d2a0c, #a34a12); }
+.th-food::after { content: ""; left: 22%; right: 22%; bottom: 8%; height: 8px; border-radius: 8px; background: #ffe7c2; }
+
+.box { padding: 12px; border-radius: 16px; background: var(--deep); }
+.logorow { display: flex; align-items: center; gap: 10px; }
+.logorow img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: #fff; }
+.field { width: 100%; min-width: 0; min-height: 48px; margin-top: 8px; padding: 8px 10px; border: 2px solid #463ea8;
+  border-radius: 12px; background: var(--indigo); color: var(--text); font: 16px var(--font); }
+.color { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.color input { width: 72px; height: 44px; padding: 0; border: 0; background: none; }
+.photo { display: grid; grid-template-columns: 56px 1fr 88px 44px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.photo img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.photo .field { margin: 0; }
+.photo button { height: 44px; }
+#sample { margin: 12px 0 0; padding: 22px 10px; border-radius: 12px; text-align: center; font-size: 18px;
+  background: linear-gradient(#66667c, #2b2b38); }
+#sample .one, #sample.cap-word .full { display: none; }
+#sample.cap-word .one { display: inline; font-size: 34px; font-weight: 700; }
+#sample.cap-bold { font-size: 23px; font-weight: 700; text-shadow: 0 2px 0 #000, 0 0 8px #000; }
+#sample.cap-highlight span { padding: 3px 8px; border-radius: 6px; background: var(--brand); color: var(--indigo); font-weight: 700; }
+.make { position: sticky; bottom: 10px; margin-top: 24px; box-shadow: 0 4px 18px rgba(0, 0, 0, .55); }
+
 #toast { position: fixed; left: 16px; right: 16px; bottom: 24px; max-width: 448px; margin: auto; z-index: 20;
   background: #fff; color: var(--indigo); padding: 14px; border-radius: 12px; text-align: center; font-weight: 600; }
 #debug { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; padding: 16px; background: var(--deep); }

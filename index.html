@@ -61,14 +61,51 @@
     </div>
   </section>
 
+  <section id="s-studio" class="screen" hidden>
+    <h2 data-t="styleHead"></h2>
+    <div class="chips" id="cats"></div>
+    <div class="cards" id="styles"></div>
+
+    <h2 data-t="brandHead"></h2>
+    <div class="box">
+      <div class="logorow">
+        <img id="logoImg" alt="" hidden>
+        <button type="button" class="chip" id="logoPick" data-t="logoAdd"></button>
+        <button type="button" class="chip" id="logoDel" data-t="remove" hidden></button>
+      </div>
+      <input class="field" id="shop" maxlength="40" data-ph="shopName">
+      <input class="field" id="phone" type="tel" maxlength="20" data-ph="phone">
+      <input class="field" id="address" maxlength="80" data-ph="address">
+      <label class="color"><span data-t="color"></span><input type="color" id="color"></label>
+    </div>
+
+    <h2 data-t="photoHead"></h2>
+    <div id="photos"></div>
+    <button type="button" class="big" id="photoAdd" data-t="photoAdd"></button>
+
+    <h2 data-t="musicHead"></h2>
+    <div class="chips" id="music"></div>
+
+    <h2 data-t="capHead"></h2>
+    <div class="chips" id="capStyles"></div>
+    <p id="sample" class="cap-auto"><span class="full" data-t="sample"></span><span class="one" data-t="sampleWord"></span></p>
+
+    <h2 data-t="capLangHead"></h2>
+    <div class="chips" id="capLangs"></div>
+
+    <button type="button" class="big primary make" id="make" data-t="make"></button>
+  </section>
+
   <section id="s-next" class="screen" hidden>
     <h1 data-t="ready"></h1>
     <p id="nextInfo" class="note"></p>
-    <p class="empty" data-t="soonStyle"></p>
+    <p class="empty" data-t="soonAI"></p>
   </section>
 </main>
 
 <input type="file" id="file" accept="video/*" hidden>
+<input type="file" id="logoFile" accept="image/*" hidden>
+<input type="file" id="photoFile" accept="image/*" multiple hidden>
 <div id="toast" role="status" hidden></div>
 <div id="debug" hidden>
   <pre id="debugText"></pre>
